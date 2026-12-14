@@ -1,0 +1,41 @@
+== Splitting / MCMC (splitting.py): 10 independent replicates per row; K = 128 chains, p0 = 0.06 ==
+cell | steps/level | ladder levels | mean est | rel SD | mean/ref mid | runs within ±10% of ref mid | ref interval | median sec/run (loaded) | solo sec/run | median max R-hat | single-run 95% half-width (1.96 SD) | runs needed for ±10% (spread only)
+d=11 p=0.001 | 4000 | 15 | 9.7557e-13 | 0.065 | 0.920 | 6/10 | [1.042e-12, 1.079e-12] | 7.1 | 3.9 | 1.17 | 0.128 | 1.6
+d=11 p=0.001 | 16000 | 15 | 1.0463e-12 | 0.021 | 0.987 | 10/10 | [1.042e-12, 1.079e-12] | 31.6 | 16.4 | 1.08 | 0.041 | 1.0
+d=11 p=0.001 | 64000 | 15 | 1.0538e-12 | 0.019 | 0.994 | 10/10 | [1.042e-12, 1.079e-12] | 89.9 | 60.0 | 1.03 | 0.038 | 1.0
+d=15 p=0.001 | 4000 | 18 | 1.8574e-16 | 0.098 | 0.807 | 2/10 | [2.26e-16, 2.342e-16] | 12.9 | 7.3 | 1.25 | 0.192 | 3.7
+d=15 p=0.001 | 16000 | 18 | 2.2895e-16 | 0.027 | 0.995 | 10/10 | [2.26e-16, 2.342e-16] | 39.5 | 36.0 | 1.08 | 0.052 | 1.0
+d=15 p=0.001 | 64000 | 18 | 2.3255e-16 | 0.032 | 1.011 | 10/10 | [2.26e-16, 2.342e-16] | 132.6 | 99.0 | 1.05 | 0.063 | 1.0
+d=21 p=0.001 | 4000 | 22 | 3.8888e-22 | 0.122 | 0.563 | 0/10 | [6.784e-22, 7.041e-22] | 34.1 | 16.0 | 1.38 | 0.239 | 5.7
+d=21 p=0.001 | 16000 | 22 | 6.1529e-22 | 0.091 | 0.890 | 5/10 | [6.784e-22, 7.041e-22] | 70.4 | 46.5 | 1.10 | 0.178 | 3.2
+d=21 p=0.001 | 64000 | 22 | 6.5859e-22 | 0.038 | 0.953 | 9/10 | [6.784e-22, 7.041e-22] | 177.0 | 163.8 | 1.05 | 0.074 | 1.0
+d=21 p=0.01 | 4000 | 11 | 4.2288e-11 | 0.118 | 0.716 | 0/10 | [5.624e-11, 6.182e-11] | 26.9 | 14.7 | 1.21 | 0.230 | 5.3
+d=21 p=0.01 | 16000 | 11 | 5.3387e-11 | 0.064 | 0.904 | 6/10 | [5.624e-11, 6.182e-11] | 54.8 | 34.8 | 1.06 | 0.126 | 1.6
+d=21 p=0.01 | 64000 | 11 | 5.6500e-11 | 0.031 | 0.957 | 10/10 | [5.624e-11, 6.182e-11] | 156.0 | 123.6 | 1.02 | 0.062 | 1.0
+
+== Certified multilevel, matched cells (eps = 0.1, delta = 0.05; end-to-end incl. Context, path counts, level DPs) ==
+matched d=11 p=0.001: {'certified': 10}; median rel width 0.071; median time 0.15s (max 0.17); setup share 0.86; J [1]; midpoint rel SD 0.007; 10/10 midpoints in ref; 10/10 overlap ref
+matched d=15 p=0.001: {'certified': 10}; median rel width 0.143; median time 0.46s (max 0.55); setup share 0.92; J [1]; midpoint rel SD 0.009; 10/10 midpoints in ref; 10/10 overlap ref
+matched d=21 p=0.001: {'certified': 10}; median rel width 0.185; median time 1.51s (max 1.78); setup share 0.93; J [1]; midpoint rel SD 0.013; 5/10 midpoints in ref; 10/10 overlap ref
+matched d=21 p=0.01 (witness J=3): {'certified': 10}; median rel width 0.195; median time 27.07s (max 31.58); setup share 0.11; J [3]; midpoint rel SD 0.005; 10/10 midpoints in ref; 10/10 overlap ref
+
+== Anchors ==
+anchor d=51 p=0.001 eps=0.05 seed=74000: certified, J=3, L=1.0184392114090397e-49, U=1.1189128462708124e-49, mid=1.06868e-49, rel width 0.0987, B/L 0.0098, delta=0.05 (levels 0.05, residual 0.0), n=[18663, 18663, 1093, 64], total 212.5s = ctx 7.0 + counts 4.8 + level DPs 26.2 + pilot/other 26.6 + sampling 169.8; exact-arith L 1.01843921141005797295e-49 U 1.11891284626969339422e-49 conservative True; ref inside None
+anchor d=51 p=0.001 eps=0.05 seed=74001: certified, J=3, L=1.0061267285542297e-49, U=1.0994365072571839e-49, mid=1.05278e-49, rel width 0.0927, B/L 0.0099, delta=0.05 (levels 0.05, residual 0.0), n=[12442, 18663, 1093, 96], total 188.9s = ctx 6.3 + counts 4.0 + level DPs 26.5 + pilot/other 26.9 + sampling 148.9; exact-arith L 1.00612672855523577095e-49 U 1.09943650725608438662e-49 conservative True; ref inside None
+anchor d=51 p=0.001 eps=0.05 seed=74002: certified, J=3, L=1.0104027895284177e-49, U=1.1060313070424657e-49, mid=1.05822e-49, rel width 0.0946, B/L 0.0098, delta=0.05 (levels 0.05, residual 0.0), n=[18663, 18663, 1093, 96], total 220.8s = ctx 6.4 + counts 5.9 + level DPs 27.4 + pilot/other 27.9 + sampling 177.1; exact-arith L 1.01040278952942795264e-49 U 1.10603130704135981912e-49 conservative True; ref inside None
+anchor d=21 p=0.01 eps=0.05 (witness J=3) seed=75000: certified, J=3, L=5.6237864563149465e-11, U=6.181718404807645e-11, mid=5.90275e-11, rel width 0.0992, B/L 0.0822, delta=0.05 (levels 0.04, residual 0.01), n=[3632062, 2421375, 94479, 12442], total 1452.9s = ctx 0.0 + counts 2.2 + level DPs 3.5 + pilot/other 3.6 + sampling 1005.6; exact-arith L 5.62378645632056969279e-11 U 6.18171840480146204689e-11 conservative True; ref inside True
+anchor d=21 p=0.005 eps=0.05 (witness J=2) seed=75100: certified, J=2, L=2.986689173840086e-14, U=3.2795119802953493e-14, mid=3.13310e-14, rel width 0.0980, B/L 0.0196, delta=0.05 (levels 0.04, residual 0.01), n=[12442, 8295, 486], total 7.5s = ctx 0.0 + counts 1.3 + level DPs 0.2 + pilot/other 0.3 + sampling 3.6; exact-arith L 2.98668917384307282719e-14 U 3.27951198029206938326e-14 conservative True; ref inside True
+anchor d=21 p=0.005 eps=0.05 (witness J=2) seed=75101: certified, J=2, L=3.022736826194142e-14, U=3.312832192353388e-14, mid=3.16778e-14, rel width 0.0960, B/L 0.0194, delta=0.05 (levels 0.04, residual 0.01), n=[18663, 8295, 486], total 11.4s = ctx 0.0 + counts 1.4 + level DPs 0.2 + pilot/other 0.2 + sampling 4.8; exact-arith L 3.02273682619716469513e-14 U 3.31283219235007439678e-14 conservative True; ref inside True
+anchor d=21 p=0.005 eps=0.05 (witness J=2) seed=75102: certified, J=2, L=3.000572931869889e-14, U=3.2838207640870085e-14, mid=3.14220e-14, rel width 0.0944, B/L 0.0195, delta=0.05 (levels 0.04, residual 0.01), n=[18663, 8295, 486], total 9.1s = ctx 0.0 + counts 1.5 + level DPs 0.2 + pilot/other 0.3 + sampling 4.5; exact-arith L 3.00057293187288969924e-14 U 3.28382076408372450359e-14 conservative True; ref inside True
+witness bound d=21 J=2 (L=27, M=400, seed 7002, delta_B 0.01): C_hat 6.911e+15, C_up 2.042e+16; time 171s (window DP 2s, draws 167s); p=0.005: B=5.864e-16 (sampled 1.25e-16, tail 4.62e-16); p=0.01: B=1.859e-11 (sampled 2.04e-12, tail 1.65e-11)
+witness bound d=21 J=3 (L=29, M=400, seed 7003, delta_B 0.01): C_hat 5.95e+16, C_up 4.272e+17; time 2579s (window DP 14s, draws 2564s); p=0.005: B=7.207e-17 (sampled 1.3e-17, tail 5.9e-17); p=0.01: B=4.624e-12 (sampled 4.27e-13, tail 4.2e-12)
+
+== Coverage against exact P_L, d = 5 ==
+p=0.001 delta=0.05: coverage 1.000 (0 misses / 300), median rel width 0.012, midpoint rel error median 0.0010, max 0.0039
+p=0.001 delta=0.5: coverage 0.993 (2 misses / 300), median rel width 0.008, midpoint rel error median 0.0010, max 0.0043
+p=0.005 delta=0.05: coverage 1.000 (0 misses / 300), median rel width 0.061, midpoint rel error median 0.0048, max 0.0202
+p=0.005 delta=0.5: coverage 0.990 (3 misses / 300), median rel width 0.042, midpoint rel error median 0.0051, max 0.0261
+p=0.01 delta=0.05: coverage 1.000 (0 misses / 300), median rel width 0.128, midpoint rel error median 0.0105, max 0.0498
+p=0.01 delta=0.5: coverage 0.997 (1 misses / 300), median rel width 0.088, midpoint rel error median 0.0102, max 0.0430
+p=0.02 delta=0.05: coverage 1.000 (0 misses / 300), median rel width 0.190, midpoint rel error median 0.0185, max 0.0741
+p=0.02 delta=0.5: coverage 1.000 (0 misses / 300), median rel width 0.180, midpoint rel error median 0.0194, max 0.0842

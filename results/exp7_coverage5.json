@@ -1,0 +1,122 @@
+[
+ {
+  "d": 5,
+  "p": 0.001,
+  "delta": 0.05,
+  "reps": 300,
+  "exact": 2.89911304997111e-07,
+  "coverage": 1.0,
+  "misses": 0,
+  "median_rel_width": 0.012048385648225085,
+  "status": {
+   "certified": 300
+  },
+  "max_mid_rel_err": 0.003867140732470409,
+  "median_mid_rel_err": 0.001021536258112743
+ },
+ {
+  "d": 5,
+  "p": 0.001,
+  "delta": 0.5,
+  "reps": 300,
+  "exact": 2.89911304997111e-07,
+  "coverage": 0.9933333333333333,
+  "misses": 2,
+  "median_rel_width": 0.008283681290842657,
+  "status": {
+   "certified": 300
+  },
+  "max_mid_rel_err": 0.004335396802409575,
+  "median_mid_rel_err": 0.0009564811998933331
+ },
+ {
+  "d": 5,
+  "p": 0.005,
+  "delta": 0.05,
+  "reps": 300,
+  "exact": 3.520071910890954e-05,
+  "coverage": 1.0,
+  "misses": 0,
+  "median_rel_width": 0.06143086199686505,
+  "status": {
+   "certified": 300
+  },
+  "max_mid_rel_err": 0.020212233003500835,
+  "median_mid_rel_err": 0.0047688751416936626
+ },
+ {
+  "d": 5,
+  "p": 0.005,
+  "delta": 0.5,
+  "reps": 300,
+  "exact": 3.520071910890954e-05,
+  "coverage": 0.99,
+  "misses": 3,
+  "median_rel_width": 0.042257501294543934,
+  "status": {
+   "certified": 300
+  },
+  "max_mid_rel_err": 0.02605890014330159,
+  "median_mid_rel_err": 0.005109165833185436
+ },
+ {
+  "d": 5,
+  "p": 0.01,
+  "delta": 0.05,
+  "reps": 300,
+  "exact": 0.00027134800116287565,
+  "coverage": 1.0,
+  "misses": 0,
+  "median_rel_width": 0.12799547322432758,
+  "status": {
+   "certified": 300
+  },
+  "max_mid_rel_err": 0.04977818921304333,
+  "median_mid_rel_err": 0.010488809521594589
+ },
+ {
+  "d": 5,
+  "p": 0.01,
+  "delta": 0.5,
+  "reps": 300,
+  "exact": 0.00027134800116287565,
+  "coverage": 0.9966666666666667,
+  "misses": 1,
+  "median_rel_width": 0.08800247528106042,
+  "status": {
+   "certified": 300
+  },
+  "max_mid_rel_err": 0.04302065627125917,
+  "median_mid_rel_err": 0.010185382236801876
+ },
+ {
+  "d": 5,
+  "p": 0.02,
+  "delta": 0.05,
+  "reps": 300,
+  "exact": 0.0020105858114414462,
+  "coverage": 1.0,
+  "misses": 0,
+  "median_rel_width": 0.19005213608679228,
+  "status": {
+   "certified": 300
+  },
+  "max_mid_rel_err": 0.07411862095973643,
+  "median_mid_rel_err": 0.018530203490549513
+ },
+ {
+  "d": 5,
+  "p": 0.02,
+  "delta": 0.5,
+  "reps": 300,
+  "exact": 0.0020105858114414462,
+  "coverage": 1.0,
+  "misses": 0,
+  "median_rel_width": 0.17964671580252983,
+  "status": {
+   "certified": 300
+  },
+  "max_mid_rel_err": 0.08419746230676517,
+  "median_mid_rel_err": 0.019363671511368197
+ }
+]
