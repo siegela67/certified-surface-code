@@ -1,6 +1,6 @@
 # Certified logical failure rates for the surface code under code-capacity noise
 
-Code and data for the paper of the same title. The estimator returns a finite-sample confidence interval for the logical failure probability P_L of the rotated surface code with minimum-weight matching (PyMatching). Errors are independent X flips on data qubits, and syndrome measurements are perfect. The interval stays valid under adaptive sampling and stopping.
+Code and data for the paper "Geometry-Based Importance Sampling for Ultra-Low Logical Error Rates in Quantum Surface Codes". The estimator returns a finite-sample confidence interval for the logical failure probability P_L of the rotated surface code with minimum-weight matching (PyMatching). Errors are independent X flips on data qubits, and syndrome measurements are perfect. The interval stays valid under adaptive sampling and stopping.
 
 ## Setup
 
@@ -35,12 +35,14 @@ Run every command from the repository root. Each one writes to `results/`, and t
 | d = 51 and d = 21 runs at the 5% target (Table 1) | `python exp7_certify.py anchors` | `exp7_certify_anchors.json` | ~35 min |
 | Splitting (3 chain lengths × 10 replicates per cell) | `python exp7_split.py 11 0.001`, `15 0.001`, `21 0.001`, `21 0.01` | `exp7_split_{d}_{p}.json` | 22–50 min each |
 | Solo splitting timings (Appendix A) | `python exp7_split_calib.py` | `exp7_split_calib.json` | ~10 min |
+| Exhaustive check at d = 3 (all 512 patterns): exact decomposition of P_L, level assignments vs independent path enumeration, coverage over 6,000 runs | `python exp8_d3.py 500 \| tee results/exp8_log_d3.txt` | `exp8_d3.json`, `exp8_log_d3.txt` | ~4 min |
+| Direct Monte Carlo (10^7 draws) vs the certified estimator at d = 5, p = 0.01 | `python exp8_d5_mc.py \| tee results/exp8_log_d5_mc.txt` | `exp8_d5_mc.json`, `exp8_log_d5_mc.txt` | ~10 s |
 | Phenomenological tie census (Section 5) | `python exp7_pheno_census.py` | `exp7_pheno_census.json` | ~2 min |
 | Summary tables and figure | `python analyze7.py` | `exp7_analysis.txt`, `fig13_exp7_split.png` | seconds |
 
 Order matters in two places:
 - `exp7_certify.py matched` and `anchors` read the witness bounds, so run `exp7_witness21.py` first.
-- `exp7_coverage5.py` reads `exact5.json`, so run `exact5.py` first.
+- `exp7_coverage5.py` and `exp8_d5_mc.py` read `exact5.json`, so run `exact5.py` first.
 
 `results/exp7_analysis.txt` collects the numbers quoted in the paper. These include sample counts per level, full-precision endpoints, residual bounds and their split into sampled and deterministic parts, seeds, and timings.
 
@@ -50,6 +52,8 @@ Every script fixes its seeds and records them per run:
 - certified runs: 71000 + 100·d + replicate (matched); 73000 + d (reference); 74000–74002 (d = 51); 75000 (d = 21, p = 0.01);
 - witness bounds: 7000 + J;
 - coverage: 76000 + 1000·(1000p) + 500·[δ = 0.5] + replicate;
+- d = 3 check: coverage runs 100000 + 1000·(4·i_p + 2·J + [δ = 0.5]) + replicate (100000–111499, all distinct); fixed-sample level checks 82000 + i_p and 83000 + i_p;
+- d = 5 Monte Carlo comparison: 84000 (direct Monte Carlo), 84100–84109 (certified runs);
 - splitting: 10000·d + 10⁵·p + 100·(steps/4000) + replicate.
 
 Reruns will not reproduce the sample counts or endpoints bit for bit. The certifier sends each new batch to the level with the largest interval width per measured second of sampling. Allocation therefore depends on wall-clock timing, which varies between machines and between runs. This does not affect validity: the timing does not depend on future samples, so allocation stays predictable and the coverage guarantee holds. Expect the same intervals up to sampling variation, and similar sample counts.
@@ -66,7 +70,7 @@ Reruns will not reproduce the sample counts or endpoints bit for bit. The certif
 | `bound.py` | Deterministic residual bound (path-count binomial tail) |
 | `stat_bound.py` | Statistical witness bound (distinct subsets, inverse-multiplicity weights, betting upper bound) |
 | `ci.py` | Betting confidence sequences for bounded means |
-| `certify.py` | The certified estimator: pilot, allocation, stopping rule, interval |
+| `certify.py` | The certified estimator: pilot, allocation, stopping rule, interval. `J_fixed=0` samples level 0 only (used at d = 3) |
 | `splitting.py` | Bravyi–Vargo splitting with Metropolis chains and Bennett acceptance ratios (comparison baseline) |
 | `proposals.py` | Conditional path-event proposals used by the level samplers |
 | `pheno.py` | Phenomenological-noise model (used only for the tie census) |

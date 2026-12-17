@@ -42,15 +42,15 @@ def certify(d, p, eps=0.1, delta=0.05, Jmax=3, budget_s=600, rng=None, ctx=None,
     t_ctx = time.perf_counter() - t_start; t0 = time.perf_counter()
     lc = logcounts if logcounts is not None else window_walk_logcounts(d, 6 if d > 21 else 8)[0]
     t_lc = time.perf_counter() - t0
-    B = {J: residual_bound(lc, d, p, J)[0] for J in range(1, Jmax + 1)}
+    B = {J: residual_bound(lc, d, p, J)[0] for J in range(0, Jmax + 1)}   # J = 0 only via J_fixed
     if B_given:
         B.update({J: min(B[J], v) for J, v in B_given.items()})
     # pilot (discarded afterwards): a rough P_L to choose J
     y0, _ = run_level(ctx, Level0S(ctx), rng, pilot); y1, _ = run_level(ctx, Level1(ctx), rng, pilot)
     P_pilot = ctx.Pmin + y0.mean() + y1.mean()
-    J = J_fixed or next((J for J in range(1, Jmax + 1) if B[J] <= 0.5 * eps * P_pilot), Jmax)   # half of eps for sampling
+    J = J_fixed if J_fixed is not None else next((J for J in range(1, Jmax + 1) if B[J] <= 0.5 * eps * P_pilot), Jmax)   # half of eps for sampling
     t0 = time.perf_counter()
-    levels = [Level0S(ctx), Level1(ctx)] + [LevelPath(ctx, b) for b in range(2, J + 1)]
+    levels = [Level0S(ctx), Level1(ctx)][:J + 1] + [LevelPath(ctx, b) for b in range(2, J + 1)]
     t_levels = time.perf_counter() - t0
     a = (delta - delta_B) / len(levels)
     cs = [BettingCS(a) for _ in levels]; cost = np.zeros(len(levels)); n = np.zeros(len(levels), int)
@@ -93,4 +93,4 @@ def certify(d, p, eps=0.1, delta=0.05, Jmax=3, budget_s=600, rng=None, ctx=None,
                 sec_sampling=float(cost.sum()), sec_total=time.perf_counter() - t_start, sec_setup=setup,
                 sec_ctx=t_ctx, sec_logcounts=t_lc, sec_level_setup=t_levels,
                 P_pilot=P_pilot, B_all=B, logPmin=float(ctx.logPmin), A=float(ctx.ch.A),
-                Z=[float(lv.Z) for lv in levels], lu=[list(map(float, c.interval())) for c in cs])
+                Z=[float(lv.Z) for lv in levels], level_est=[float(lv.Z * c.mean) for lv, c in zip(levels, cs)], pilot_draws=2 * pilot, lu=[list(map(float, c.interval())) for c in cs])
