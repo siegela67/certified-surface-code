@@ -37,12 +37,15 @@ Run every command from the repository root. Each one writes to `results/`, and t
 | Solo splitting timings (Appendix A) | `python exp7_split_calib.py` | `exp7_split_calib.json` | ~10 min |
 | Exhaustive check at d = 3 (all 512 patterns): exact decomposition of P_L, level assignments vs independent path enumeration, coverage over 6,000 runs | `python exp8_d3.py 500 \| tee results/exp8_log_d3.txt` | `exp8_d3.json`, `exp8_log_d3.txt` | ~4 min |
 | Direct Monte Carlo (10^7 draws) vs the certified estimator at d = 5, p = 0.01 | `python exp8_d5_mc.py \| tee results/exp8_log_d5_mc.txt` | `exp8_d5_mc.json`, `exp8_log_d5_mc.txt` | ~10 s |
+| Additional check, not in the paper: residual-bound cross-check by raising the cutoff J = 1 → 2 at d = 7, p = 0.02 (four certified runs at ε = 0.10 and 0.05, plus a direct Monte Carlo reference) | `python exp10_cutoff.py \| tee results/exp10_cutoff_log.txt` | `exp10_cutoff.json`, `exp10_cutoff_log.txt` | ~35 s |
+| Same check: level 2 alone (20,000 draws), giving both sides of L₂ ≤ R₁ ≤ U₂ + B₂ | `python exp10_level2.py > results/exp10_level2_log.txt` | `exp10_level2.json`, `exp10_level2_log.txt` | ~1 s |
 | Phenomenological tie census (Section 5) | `python exp7_pheno_census.py` | `exp7_pheno_census.json` | ~2 min |
 | Summary tables and figure | `python analyze7.py` | `exp7_analysis.txt`, `fig13_exp7_split.png` | seconds |
 
 Order matters in two places:
 - `exp7_certify.py matched` and `anchors` read the witness bounds, so run `exp7_witness21.py` first.
 - `exp7_coverage5.py` and `exp8_d5_mc.py` read `exact5.json`, so run `exact5.py` first.
+- `exp10_cutoff.py` and `exp10_level2.py` read the committed `results/tight_bound.json` (deterministic distinct-witness bounds at d = 5, 7), used only as a reference value.
 
 `results/exp7_analysis.txt` collects the numbers quoted in the paper. These include sample counts per level, full-precision endpoints, residual bounds and their split into sampled and deterministic parts, seeds, and timings.
 
@@ -54,6 +57,7 @@ Every script fixes its seeds and records them per run:
 - coverage: 76000 + 1000·(1000p) + 500·[δ = 0.5] + replicate;
 - d = 3 check: coverage runs 100000 + 1000·(4·i_p + 2·J + [δ = 0.5]) + replicate (100000–111499, all distinct); fixed-sample level checks 82000 + i_p and 83000 + i_p;
 - d = 5 Monte Carlo comparison: 84000 (direct Monte Carlo), 84100–84109 (certified runs);
+- cutoff cross-check at d = 7: 101000–101003 (certified runs A–D), 101100 (direct Monte Carlo), 101200 (level 2 alone);
 - splitting: 10000·d + 10⁵·p + 100·(steps/4000) + replicate.
 
 Reruns will not reproduce the sample counts or endpoints bit for bit. The certifier sends each new batch to the level with the largest interval width per measured second of sampling. Allocation therefore depends on wall-clock timing, which varies between machines and between runs. This does not affect validity: the timing does not depend on future samples, so allocation stays predictable and the coverage guarantee holds. Expect the same intervals up to sampling variation, and similar sample counts.

@@ -1,0 +1,19 @@
+Prop 6 bounds: {0: '4.3933e-04', 1: '7.0996e-05', 2: '9.3238e-06', 3: '1.1951e-06'}
+A: J=1 eps=0.1 certified [5.72497e-04, 6.85302e-04] rel width 0.1970 B=7.0996e-05 n=[5530, 729] pilot=128 setup=0.0s total=0.8s
+    level0 S: est 2.6413e-04  CI [2.5284e-04, 2.7619e-04]
+    level1: est 3.2153e-05  CI [2.2748e-05, 4.1210e-05]
+B: J=2 eps=0.1 certified [5.66313e-04, 6.78005e-04] rel width 0.1972 B=9.3238e-06 n=[1093, 216, 32] pilot=128 setup=0.0s total=0.2s
+    level0 S: est 2.7511e-04  CI [2.4932e-04, 2.9513e-04]
+    level1: est 3.8304e-05  CI [2.0087e-05, 5.9730e-05]
+    level2: est 2.0879e-06  CI [0.0000e+00, 1.6915e-05]
+C: J=1 eps=0.05 residual bound too large for eps [5.52121e-04, 7.07850e-04] rel width 0.2821 B=7.0996e-05 n=[1093, 144] pilot=128 setup=0.0s total=0.2s
+    level0 S: est 2.6505e-04  CI [2.4888e-04, 2.9029e-04]
+    level1: est 2.5264e-05  CI [6.3358e-06, 4.9662e-05]
+D: J=2 eps=0.05 certified [5.85740e-04, 6.42453e-04] rel width 0.0968 B=9.3238e-06 n=[5530, 1639, 96] pilot=128 setup=0.0s total=1.0s
+    level0 S: est 2.7067e-04  CI [2.6254e-04, 2.8632e-04]
+    level1: est 3.4148e-05  CI [2.6300e-05, 4.2954e-05]
+    level2: est 1.1886e-06  CI [0.0000e+00, 6.9479e-06]
+cross-check from B: R_1 in [0.0000e+00, 2.6239e-05] (conf >= 0.9833); B_1 = 7.0996e-05; discrepancy False; B_1 / upper = 2.71
+cross-check from D: R_1 in [0.0000e+00, 1.6272e-05] (conf >= 0.9833); B_1 = 7.0996e-05; discrepancy False; B_1 / upper = 4.36
+MC: 11804/20000000 = 5.90200e-04 +- 5.4e-06
+done
